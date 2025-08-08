@@ -6,6 +6,8 @@ import static org.mockito.Mockito.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
 import org.rmartinez.test.springboot.app.exceptions.DineroInsuficienteException;
 import org.rmartinez.test.springboot.app.models.Cuenta;
 import org.rmartinez.test.springboot.app.repositories.BancoRepository;
@@ -21,18 +23,20 @@ import java.math.BigDecimal;
 
 @SpringBootTest
 class SpringbootTestApplicationTests {
-
+	@Mock
 	CuentaRepository cuentaRepository;
+	@Mock
 	BancoRepository bancoRepository;
-	CuentaService service;
+	@InjectMocks
+	CuentaServiceImpl service;
 
 	@BeforeEach
 	void setUp() {
-		cuentaRepository = mock(CuentaRepository.class);
+		/*cuentaRepository = mock(CuentaRepository.class);
 		bancoRepository = mock(BancoRepository.class);
 		service = new CuentaServiceImpl(cuentaRepository, bancoRepository);
 
-        /*Datos.CUENTA_001.setSaldo(new BigDecimal("1000"));
+        Datos.CUENTA_001.setSaldo(new BigDecimal("1000"));
 		Datos.CUENTA_002.setSaldo(new BigDecimal("2000"));
 		Datos.BANCO.setTotalTransferencias(0);*/
 	}
